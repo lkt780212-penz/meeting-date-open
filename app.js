@@ -654,7 +654,27 @@ import { isFirebaseConfigured } from "./firebase-config.js";
     }
 
     function handleJoinByCode() {
-      const code = state.joinCodeInput.trim();
+      let code = state.joinCodeInput.trim();
+      if (!code) {
+        showToast('방 코드를 입력해 주세요.', 'error');
+        return;
+      }
+
+      // 전체 초대 링크(?room=코드)를 붙여넣은 경우 코드만 추출
+      if (code.includes('room=')) {
+        try {
+          const url = new URL(code.startsWith('http') ? code : `https://${code}`);
+          const roomParam = url.searchParams.get('room');
+          if (roomParam) code = roomParam;
+        } catch (e) {
+          const m = code.match(/[?&]room=([^&#]+)/i);
+          if (m && m[1]) code = decodeURIComponent(m[1]);
+        }
+      }
+
+      // 공백 및 앞쪽 '#' 제거, 소문자 통일 (Firestore 문서 ID는 대소문자 구분)
+      code = code.replace(/\s+/g, '').replace(/^#+/, '').toLowerCase();
+
       if (!code) {
         showToast('방 코드를 입력해 주세요.', 'error');
         return;
