@@ -487,7 +487,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
                     <span>·</span>
                     <span>${r.members.length}명</span>
                     <span>·</span>
-                    <span class="font-mono text-[11px] text-slate-400">#${r.roomId}</span>
+                    <span class="font-mono text-[11px] text-slate-400">${r.roomId}</span>
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -766,7 +766,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
             <div class="p-4 bg-blue-50 rounded-xl border border-blue-100 space-y-2">
               <div class="flex items-center justify-between text-xs">
                 <span class="text-slate-500 font-medium">방 코드</span>
-                <span class="font-mono font-bold text-blue-700 text-sm">#${roomId}</span>
+                <span class="font-mono font-bold text-blue-700 text-sm">${roomId}</span>
               </div>
               <div class="flex items-center justify-between text-xs">
                 <span class="text-slate-500 font-medium">방장 PIN 번호</span>
@@ -826,7 +826,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
               </button>
               <div class="min-w-0">
                 <h1 class="font-bold text-sm sm:text-base text-slate-900 truncate">${escapeHtml(room.meetingTitle)}</h1>
-                <div class="text-[11px] text-slate-500 font-medium">${room.year}.${pad2(room.month)} · #${room.roomId}</div>
+                <div class="text-[11px] text-slate-500 font-medium">${room.year}.${pad2(room.month)} · ${room.roomId}</div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
