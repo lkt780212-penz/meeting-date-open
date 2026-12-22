@@ -487,7 +487,13 @@ import { isFirebaseConfigured } from "./firebase-config.js";
                     <span>·</span>
                     <span>${r.members.length}명</span>
                     <span>·</span>
-                    <span class="font-mono text-[11px] text-slate-400">${r.roomId}</span>
+                    <button type="button"
+                      onclick="event.stopPropagation(); copyToClipboard('${r.roomId}', '방 코드(${r.roomId})가 복사되었습니다!')"
+                      class="inline-flex items-center gap-0.5 font-mono text-[11px] text-slate-500 hover:text-blue-600 hover:bg-blue-50 px-1.5 py-0.5 -mx-1 rounded transition"
+                      title="방 코드 복사">
+                      <span>${r.roomId}</span>
+                      <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </button>
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -766,7 +772,13 @@ import { isFirebaseConfigured } from "./firebase-config.js";
             <div class="p-4 bg-blue-50 rounded-xl border border-blue-100 space-y-2">
               <div class="flex items-center justify-between text-xs">
                 <span class="text-slate-500 font-medium">방 코드</span>
-                <span class="font-mono font-bold text-blue-700 text-sm">${roomId}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono font-bold text-blue-700 text-sm">${roomId}</span>
+                  <button type="button" onclick="copyToClipboard('${roomId}', '방 코드(${roomId})가 복사되었습니다!')"
+                    class="px-2 py-0.5 rounded-md bg-white hover:bg-blue-100 border border-blue-200 text-blue-700 text-[11px] font-semibold transition">
+                    코드 복사
+                  </button>
+                </div>
               </div>
               <div class="flex items-center justify-between text-xs">
                 <span class="text-slate-500 font-medium">방장 PIN 번호</span>
@@ -826,7 +838,16 @@ import { isFirebaseConfigured } from "./firebase-config.js";
               </button>
               <div class="min-w-0">
                 <h1 class="font-bold text-sm sm:text-base text-slate-900 truncate">${escapeHtml(room.meetingTitle)}</h1>
-                <div class="text-[11px] text-slate-500 font-medium">${room.year}.${pad2(room.month)} · ${room.roomId}</div>
+                <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
+                  <span>${room.year}.${pad2(room.month)} ·</span>
+                  <button type="button"
+                    onclick="copyToClipboard('${room.roomId}', '방 코드(${room.roomId})가 복사되었습니다!')"
+                    class="inline-flex items-center gap-0.5 font-mono text-slate-600 hover:text-blue-600 hover:bg-blue-50 px-1 py-0.5 -ml-1 rounded transition"
+                    title="방 코드 복사">
+                    <span>${room.roomId}</span>
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  </button>
+                </div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
