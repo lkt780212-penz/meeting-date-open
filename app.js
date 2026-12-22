@@ -48,11 +48,11 @@ import { isFirebaseConfigured } from "./firebase-config.js";
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
     }
 
     function getShareUrl(roomId) {
@@ -249,7 +249,9 @@ import { isFirebaseConfigured } from "./firebase-config.js";
 
     async function refreshRecentRooms() {
       state.recentRooms = await RoomStorage.getRecentRooms();
-      if (state.view === 'home') render();
+      const activeTag = document.activeElement?.tagName;
+      const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+      if (state.view === 'home' && !isTyping) render();
     }
 
     async function initApp() {
@@ -367,7 +369,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
         : `relative w-full ${maxWidth} bg-white rounded-2xl shadow-2xl max-h-[88vh] flex flex-col animate-slide-up mx-4`;
 
       root.innerHTML = `
-        <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs" onclick="if(event.target === this) closeModal()">
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm" onclick="if(event.target === this) closeModal()">
           <div class="${containerClass}" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
               <h3 class="text-base font-bold text-slate-900">${title}</h3>
@@ -419,7 +421,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
           <button type="button" onclick="toggleCreateExcludedDay(${dow})"
             class="flex-1 py-2 rounded-xl text-xs font-semibold border transition ${
               active
-                ? 'bg-slate-800 text-white border-slate-800 shadow-xs'
+                ? 'bg-slate-800 text-white border-slate-800 shadow-sm'
                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
             }">
             ${active ? '✓ ' : ''}${DAY_NAMES[dow]}
@@ -500,22 +502,22 @@ import { isFirebaseConfigured } from "./firebase-config.js";
         <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
           <div class="max-w-xl mx-auto px-4 h-14 flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
-                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               </div>
               <span class="font-bold text-base tracking-tight text-slate-900">모임날짜잡기</span>
             </div>
             <button onclick="document.getElementById('recent-rooms-section').scrollIntoView({behavior:'smooth'})"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">
               내 모임
-              <span class="px-1.5 py-0.2 rounded-full bg-blue-600 text-white text-[11px]">${recentRooms.length}</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[11px]">${recentRooms.length}</span>
             </button>
           </div>
         </header>
 
         <main class="flex-1 max-w-xl w-full mx-auto px-4 py-6 space-y-6 pb-16">
           <!-- 방 코드로 바로 참여하기 -->
-          <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
             <label class="block text-xs font-bold text-slate-500 mb-2">초대받은 방 코드가 있나요?</label>
             <div class="flex gap-2">
               <input type="text" placeholder="방 코드 입력 (예: demo1470)"
@@ -531,7 +533,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
           </section>
 
           <!-- 새 모임 만들기 카드 폼 -->
-          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-5">
+          <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
             <div>
               <h1 class="text-lg font-bold text-slate-900">새 모임 만들기</h1>
               <p class="text-xs text-slate-500 mt-0.5">안 되는 날을 빼고, 남는 날 중 투표해 가장 빨리 날짜를 잡아요.</p>
@@ -605,7 +607,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
             <!-- CTA 버튼 -->
             <button type="button" onclick="handleCreateRoom()"
               class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2">
-              <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
               모임 방 만들고 링크 복사
             </button>
           </section>
@@ -844,7 +846,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
 
       // 단계 표시기 (Stepper) + 1줄 요약
       const stepperHtml = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 mb-4 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 mb-4 shadow-sm">
           <div class="flex items-center justify-between text-xs font-bold mb-2">
             <div class="flex items-center gap-1.5 ${!isStep2 ? 'text-blue-600' : 'text-emerald-600'}">
               <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] ${!isStep2 ? 'bg-blue-600 text-white' : 'bg-emerald-100 text-emerald-700'}">1</span>
@@ -955,7 +957,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
                   <div onclick="togglePreferredDate('${item.dateKey}')"
                     class="p-3.5 rounded-2xl border-2 cursor-pointer transition active:scale-[0.99] ${
                       isVoted
-                        ? 'bg-blue-50/70 border-blue-500 shadow-xs'
+                        ? 'bg-blue-50/70 border-blue-500 shadow-sm'
                         : isTop
                           ? 'bg-white border-blue-200 hover:border-blue-300'
                           : 'bg-white border-slate-200 hover:border-slate-300'
@@ -1004,7 +1006,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
       if (!isStep2 && state.inspectedDateKey && metrics.dateDetails[state.inspectedDateKey]) {
         const info = metrics.dateDetails[state.inspectedDateKey];
         detailBarHtml = `
-          <div class="mt-3 p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs animate-fade-in">
+          <div class="mt-3 p-3.5 bg-white rounded-2xl border border-slate-200 shadow-sm animate-fade-in">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-xs font-bold text-slate-800">📅 ${formatKoreanDate(info.dateKey)} 불가 현황</span>
               <span class="text-[11px] font-semibold ${info.unavailableMembers.length === 0 ? 'text-emerald-600' : 'text-orange-600'}">
@@ -1169,7 +1171,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
       }
 
       return `
-        <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold text-slate-900">${room.year}년 ${room.month}월</h3>
             <span class="text-[11px] font-medium text-slate-500">
@@ -1236,25 +1238,25 @@ import { isFirebaseConfigured } from "./firebase-config.js";
         <div class="space-y-4">
           <!-- 상단 2x2 요약 카드 -->
           <div class="grid grid-cols-2 gap-2.5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
               <div class="text-[11px] font-semibold text-slate-500">현재 진행 단계</div>
               <div class="text-sm sm:text-base font-bold mt-1 ${isStep2 ? 'text-blue-600' : 'text-amber-600'}">
                 ${room.confirmedDate ? '날짜 확정 완료' : isStep2 ? '2단계 선호 투표' : '1단계 불가 체크'}
               </div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
               <div class="text-[11px] font-semibold text-slate-500">1단계 완료 인원</div>
               <div class="text-sm sm:text-base font-bold text-slate-900 mt-1">
                 ${metrics.step1DoneCount} / ${room.members.length}명
               </div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
               <div class="text-[11px] font-semibold text-slate-500">남는(후보) 날짜</div>
               <div class="text-sm sm:text-base font-bold text-emerald-600 mt-1">
                 ${metrics.candidateDates.length}일
               </div>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
               <div class="text-[11px] font-semibold text-slate-500">2단계 최다 득표</div>
               <div class="text-sm sm:text-base font-bold text-blue-600 mt-1 truncate">
                 ${metrics.maxVotes > 0 ? `${metrics.maxVotes}표 (${topDateLabel})` : '투표 대기중'}
@@ -1263,7 +1265,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
           </div>
 
           <!-- 후보 날짜 순위 카드 -->
-          <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+          <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <h2 class="text-sm font-bold text-slate-900">후보 날짜 득표 순위</h2>
             ${metrics.candidateVotes.length === 0
               ? `<p class="text-xs text-slate-400 py-3 text-center">현재 남는 후보 날짜가 없습니다.</p>`
@@ -1299,7 +1301,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
           </section>
 
           <!-- 회원별 참여 현황표 -->
-          <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+          <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
               <h2 class="text-sm font-bold text-slate-900">참여자별 현황 (${room.members.length}명)</h2>
               ${metrics.step1NotDoneMembers.length > 0 ? `
@@ -1873,6 +1875,7 @@ import { isFirebaseConfigured } from "./firebase-config.js";
 
 // ES Module 환경에서 인라인 이벤트 핸들러(onclick 등) 지원을 위해 전역 등록
 Object.assign(window, {
+  state,
   addPresetMember,
   adminAddMember,
   adminConfirmRename,
@@ -1931,5 +1934,3 @@ Object.assign(window, {
   updateUrlRoomParam,
   verifyAdminPin
 });
-
-
