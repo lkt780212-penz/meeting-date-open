@@ -364,12 +364,13 @@ import { isFirebaseConfigured } from "./firebase-config.js";
 
     function showModal({ title, contentHtml, maxWidth = 'max-w-md', isDrawer = false }) {
       const root = document.getElementById('modal-root');
+      const backdropAlign = isDrawer ? 'items-end sm:items-center sm:p-4' : 'items-center p-4';
       const containerClass = isDrawer
-        ? 'fixed inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[88vh] flex flex-col animate-slide-up'
-        : `relative w-full ${maxWidth} bg-white rounded-2xl shadow-2xl max-h-[88vh] flex flex-col animate-slide-up mx-4`;
+        ? 'relative w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[88vh] flex flex-col animate-slide-up'
+        : `relative w-full ${maxWidth} bg-white rounded-2xl shadow-2xl max-h-[88vh] flex flex-col animate-slide-up`;
 
       root.innerHTML = `
-        <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm" onclick="if(event.target === this) closeModal()">
+        <div class="fixed inset-0 z-50 flex ${backdropAlign} justify-center bg-slate-900/50 backdrop-blur-sm" onclick="if(event.target === this) closeModal()">
           <div class="${containerClass}" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
               <h3 class="text-base font-bold text-slate-900">${title}</h3>
