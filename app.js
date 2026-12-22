@@ -1851,9 +1851,17 @@ import { isFirebaseConfigured } from "./firebase-config.js";
         confirmText: '영구 삭제',
         confirmClass: 'bg-red-600 hover:bg-red-700 text-white',
         onConfirm: async () => {
-          await RoomStorage.deleteRoom(state.room.roomId);
-          showToast('모임 방이 삭제되었습니다.', 'info');
-          goHome();
+          const targetRoomId = state.room.roomId;
+          try {
+            clearRoomSubscription();
+            await RoomStorage.deleteRoom(targetRoomId);
+            showToast('모임 방이 삭제되었습니다.', 'info');
+            goHome();
+          } catch (err) {
+            console.error('deleteRoom error:', err);
+            showToast('방 삭제에 실패했습니다. (권한 또는 네트워크 오류)', 'error');
+            openRoom(targetRoomId, false);
+          }
         }
       });
     }
