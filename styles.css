@@ -1,8 +1,104 @@
+/* Cal.com DESIGN.md 기반 디자인 토큰 */
+:root {
+  --cal-canvas: #ffffff;
+  --cal-surface-soft: #f8f9fa;
+  --cal-surface-card: #f5f5f5;
+  --cal-primary: #111111;
+  --cal-primary-active: #242424;
+  --cal-ink: #111111;
+  --cal-body: #374151;
+  --cal-muted: #6b7280;
+  --cal-hairline: #e5e7eb;
+  --cal-hairline-soft: #f3f4f6;
+  --cal-accent: #3b82f6;
+  --cal-radius-md: 8px;
+  --cal-radius-lg: 12px;
+  --cal-radius-xl: 16px;
+}
+
+html,
 body {
-  font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: #F8FAFC;
-  color: #0F172A;
+  font-family: 'Inter', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--cal-surface-soft);
+  color: var(--cal-ink);
   -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 헤더: Cal.com 64px 화이트 캔버스 + 헤어라인 보더 */
+#app > header {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom-color: var(--cal-hairline);
+}
+
+#app > header > div {
+  min-height: 64px;
+}
+
+/* 브랜드 로고 아이콘 및 주요 Primary CTA (Cal.com #111111 블랙 스타일) */
+#app header .bg-blue-600,
+#app button.bg-blue-600,
+#modal-root button.bg-blue-600 {
+  background-color: var(--cal-primary);
+  color: #ffffff;
+  border-radius: var(--cal-radius-md);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.08);
+}
+
+#app button.bg-blue-600:hover,
+#modal-root button.bg-blue-600:hover {
+  background-color: var(--cal-primary-active);
+}
+
+#app button.bg-blue-600,
+#modal-root button.bg-blue-600 {
+  min-height: 40px;
+}
+
+/* 카드 및 섹션: Cal.com 12px 라운딩 + #e5e7eb 헤어라인 */
+#app main section.bg-white,
+#modal-root .rounded-2xl {
+  background-color: var(--cal-canvas);
+  border-color: var(--cal-hairline);
+  border-radius: var(--cal-radius-lg);
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.04);
+}
+
+/* 입력 필드: 깔끔한 보더 및 포커스 링 */
+#app input[type="text"],
+#app input[type="date"],
+#app input[type="password"],
+#app select,
+#app textarea,
+#modal-root input[type="text"],
+#modal-root input[type="password"] {
+  border-color: var(--cal-hairline);
+  border-radius: var(--cal-radius-md);
+  min-height: 40px;
+}
+
+#app input:focus,
+#app select:focus,
+#app textarea:focus,
+#modal-root input:focus {
+  border-color: var(--cal-primary);
+  --tw-ring-color: rgba(17, 17, 17, 0.14);
+}
+
+/* 모바일 반응형 여백 및 터치 타겟 보강 */
+@media (max-width: 640px) {
+  #app main {
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 16px;
+    gap: 16px;
+  }
+
+  #app header > div {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
 }
 
 /* 가로 스크롤바 숨김 */
