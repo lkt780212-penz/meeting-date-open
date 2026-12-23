@@ -2,28 +2,32 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
   <title>모임날짜잡기 - 쉽고 빠른 일정 조율</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Pretendard & Noto Sans KR 웹폰트 -->
+  <!-- Inter, JetBrains Mono & Pretendard 웹폰트 (Cal.com DESIGN.md + 한글 가독성) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Inter', 'Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             brand: {
-              50: '#EFF6FF',
-              100: '#DBEAFE',
-              500: '#3B82F6',
-              600: '#2563EB',
-              700: '#1D4ED8',
+              50: '#F8F9FA',
+              100: '#F3F4F6',
+              500: '#242424',
+              600: '#111111',
+              700: '#000000',
             }
           }
         }
@@ -32,7 +36,7 @@
   </script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
+<body class="min-h-screen antialiased bg-[#F8F9FA] text-[#111111] selection:bg-[#111111] selection:text-white">
 
   <!-- 앱 루트 컨테이너 -->
   <div id="app" class="min-h-screen flex flex-col"></div>
